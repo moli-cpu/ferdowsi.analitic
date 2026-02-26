@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>چو ایران نباشد — تحلیل نقادانه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;700;900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0d0b09;
+  --paper: #f2ede4;
+  --gold: #c49a38;
+  --gold-dim: rgba(196,154,56,0.15);
+  --red: #b83228;
+  --blue: #2a5068;
+  --muted: #6e6355;
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Vazirmatn',sans-serif;background:var(--ink);color:var(--paper);overflow-x:hidden}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--gold),#e07b6f);z-index:1000;transition:width .1s}
+
+/* NAV */
+.nav{position:fixed;left:1.2rem;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:.8rem;z-index:500}
+.dot{width:6px;height:6px;border-radius:50%;background:rgba(242,237,228,.2);cursor:pointer;transition:all .3s;position:relative}
+.dot.active,.dot:hover{background:var(--gold);transform:scale(1.6)}
+.dot-tip{position:absolute;right:calc(100% + .6rem);top:50%;transform:translateY(-50%);font-size:.58rem;white-space:nowrap;color:var(--gold);opacity:0;pointer-events:none;transition:opacity .2s}
+.dot:hover .dot-tip{opacity:1}
+@media(max-width:600px){.nav{display:none}}
+
+/* ─── HERO ─── */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:3rem 2rem;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 80% 65% at 50% 40%,#1c1409,var(--ink))}
+.grain{position:absolute;inset:0;opacity:.04;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:200px}
+.badge{position:relative;z-index:2;font-size:.6rem;font-weight:700;letter-spacing:.22em;color:var(--gold);text-transform:uppercase;border:1px solid rgba(196,154,56,.35);padding:.35rem 1rem;border-radius:2rem;margin-bottom:2.5rem;opacity:0;animation:up .9s ease .3s forwards}
+.hero-verse{position:relative;z-index:2}
+.vline{display:block;font-size:clamp(1.7rem,4.5vw,3rem);font-weight:900;line-height:1.45;opacity:0;transform:translateY(28px)}
+.vline:nth-child(1){animation:up 1s ease .6s forwards}
+.vline:nth-child(2){color:var(--gold);animation:up 1s ease .9s forwards;margin-bottom:2rem}
+.vline:nth-child(3){font-size:clamp(.82rem,2vw,1rem);font-weight:300;color:var(--muted);animation:up 1s ease 1.2s forwards}
+.hero-hr{width:48px;height:2px;background:var(--gold);margin:1.8rem auto;opacity:0;animation:fade .7s ease 1.5s forwards}
+.hero-sub{position:relative;z-index:2;font-size:.86rem;font-weight:300;color:var(--muted);max-width:360px;line-height:1.9;opacity:0;animation:up 1s ease 1.6s forwards}
+.scroll-cue{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.4rem;font-size:.6rem;letter-spacing:.18em;color:var(--muted);opacity:0;animation:fade 1s ease 2.4s forwards;cursor:pointer}
+.scroll-ln{width:1px;height:40px;background:linear-gradient(to bottom,var(--muted),transparent);animation:pulse 2s ease infinite}
+
+/* ─── WRAP ─── */
+.wrap{max-width:780px;margin:0 auto;padding:5rem 1.5rem}
+.sec-label{font-size:.58rem;font-weight:700;letter-spacing:.28em;color:var(--gold);text-transform:uppercase;display:flex;align-items:center;gap:1rem;margin-bottom:1.4rem}
+.sec-label::after{content:'';flex:1;height:1px;background:rgba(196,154,56,.2)}
+.sec-title{font-size:clamp(1.45rem,3.8vw,2.2rem);font-weight:900;line-height:1.3;margin-bottom:1.8rem}
+.body{font-size:.98rem;font-weight:300;line-height:2;color:rgba(242,237,228,.8)}
+.body p{margin-bottom:1.2rem}
+.body strong{font-weight:700;color:var(--paper)}
+.sep{height:1px;background:linear-gradient(90deg,transparent,rgba(196,154,56,.22),transparent)}
+
+/* ─── FACT BOMB ─── */
+.factbomb{min-height:55vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem;position:relative;overflow:hidden}
+.factbomb-inner{position:relative;z-index:2;max-width:680px}
+.fb-tag{font-size:.58rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.4rem;display:block}
+.fb-text{font-size:clamp(1.4rem,4vw,2.6rem);font-weight:900;line-height:1.4}
+.fb-text .accent{color:var(--gold)}
+.fb-text .red{color:#e07b6f}
+.fb-sub{font-size:.82rem;font-weight:300;color:var(--muted);margin-top:1.4rem;line-height:1.8}
+.fb-bg-text{position:absolute;font-size:clamp(6rem,18vw,14rem);font-weight:900;opacity:.03;pointer-events:none;line-height:1;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+
+/* ─── SCHOLAR CARDS w/ tooltip ─── */
+.scard-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1rem;margin:2.5rem 0}
+.scard{border:1px solid rgba(242,237,228,.07);border-radius:12px;padding:1.4rem;background:rgba(255,255,255,.025);transition:all .3s;position:relative;overflow:hidden;cursor:default}
+.scard::after{content:'';position:absolute;top:0;right:0;width:3px;height:0;background:var(--gold);transition:height .35s}
+.scard:hover::after{height:100%}
+.scard:hover{background:rgba(196,154,56,.06);border-color:rgba(196,154,56,.28);transform:translateY(-2px)}
+.scard-name{font-size:.88rem;font-weight:700;color:var(--gold);margin-bottom:.5rem}
+.scard-role{font-size:.62rem;font-weight:400;color:var(--muted);margin-bottom:.8rem;letter-spacing:.05em}
+.scard-body{font-size:.78rem;font-weight:300;line-height:1.85;color:rgba(242,237,228,.66)}
+.verdict-badge{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.08em;padding:.22rem .7rem;border-radius:2rem;margin-bottom:.7rem;text-transform:uppercase}
+.vb-red{background:rgba(184,50,40,.25);color:#e08070;border:1px solid rgba(184,50,40,.4)}
+.vb-green{background:rgba(40,140,80,.2);color:#6dba8a;border:1px solid rgba(40,140,80,.35)}
+
+/* ─── VERSE COMPARE ─── */
+.vc{display:grid;grid-template-columns:1fr 1fr;border-radius:14px;overflow:hidden;border:1px solid rgba(242,237,228,.07);margin:2.5rem 0}
+@media(max-width:520px){.vc{grid-template-columns:1fr}}
+.vc-box{padding:1.8rem 1.4rem;text-align:center}
+.vc-orig{background:rgba(42,80,104,.3);border-left:1px solid rgba(242,237,228,.07)}
+.vc-alt{background:rgba(184,50,40,.1)}
+.vc-tag{display:inline-block;font-size:.58rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:.26rem .8rem;border-radius:2rem;margin-bottom:1rem}
+.vc-orig .vc-tag{color:#7ab8d4;border:1px solid rgba(122,184,212,.35);background:rgba(42,80,104,.5)}
+.vc-alt .vc-tag{color:#e08070;border:1px solid rgba(184,50,40,.45);background:rgba(184,50,40,.22)}
+.vc-verse{font-size:.95rem;font-weight:700;line-height:1.9}
+.vc-note{font-size:.72rem;color:var(--muted);margin-top:.9rem;line-height:1.6}
+
+/* ─── PULLQUOTE ─── */
+.pq{border-right:3px solid var(--gold);padding:1rem 1.5rem;margin:2.4rem 0;font-size:.96rem;font-weight:400;line-height:1.85;background:var(--gold-dim);border-radius:0 8px 8px 0;color:var(--paper)}
+.pq cite{display:block;margin-top:.6rem;font-size:.7rem;color:var(--muted);font-style:normal}
+
+/* ─── PERSON BANNER ─── */
+.person{border:1px solid rgba(122,184,212,.2);border-radius:16px;padding:2.2rem;background:linear-gradient(135deg,rgba(42,80,104,.4),transparent);margin:2.5rem 0;position:relative;overflow:hidden}
+.person::before{content:'؟';position:absolute;left:-.5rem;top:-1.5rem;font-size:10rem;font-weight:900;color:rgba(122,184,212,.04);line-height:1;pointer-events:none}
+.person-name{font-size:1.3rem;font-weight:900;color:#7ab8d4;margin-bottom:.3rem}
+.person-dates{font-size:.72rem;color:var(--muted);margin-bottom:1.1rem}
+.tags{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:1.4rem}
+.tag{font-size:.62rem;font-weight:700;padding:.25rem .72rem;border-radius:2rem;border:1px solid rgba(122,184,212,.3);color:#7ab8d4;background:rgba(122,184,212,.07)}
+
+/* ─── TIMELINE ─── */
+.tl{position:relative;padding-right:2rem;margin:2.5rem 0}
+.tl::before{content:'';position:absolute;right:0;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,var(--gold),transparent)}
+.tl-item{position:relative;padding-bottom:2.2rem;padding-right:1.5rem}
+.tl-item::before{content:'';position:absolute;right:-5px;top:6px;width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid var(--ink)}
+.tl-date{font-size:.62rem;font-weight:700;color:var(--gold);letter-spacing:.1em;margin-bottom:.3rem}
+.tl-head{font-size:.92rem;font-weight:700;margin-bottom:.3rem}
+.tl-body{font-size:.8rem;font-weight:300;color:rgba(242,237,228,.65);line-height:1.8}
+
+/* ─── INTERACTIVE CHECKLIST (سبک‌شناسی) ─── */
+.checklist{margin:2.5rem 0;display:flex;flex-direction:column;gap:.8rem}
+.chk-item{display:flex;align-items:flex-start;gap:1rem;padding:1.1rem 1.3rem;border-radius:10px;border:1px solid rgba(242,237,228,.07);background:rgba(255,255,255,.02);cursor:pointer;transition:all .25s;user-select:none}
+.chk-item:hover{border-color:rgba(196,154,56,.3);background:rgba(196,154,56,.04)}
+.chk-icon{width:28px;height:28px;min-width:28px;border-radius:50%;border:2px solid rgba(196,154,56,.4);display:flex;align-items:center;justify-content:center;font-size:.85rem;transition:all .3s;margin-top:.1rem}
+.chk-item.pass .chk-icon{background:rgba(40,140,80,.25);border-color:rgba(40,140,80,.6);color:#6dba8a}
+.chk-item.fail .chk-icon{background:rgba(184,50,40,.2);border-color:rgba(184,50,40,.5);color:#e08070}
+.chk-item.neutral .chk-icon{background:rgba(196,154,56,.15);border-color:rgba(196,154,56,.5);color:var(--gold)}
+.chk-title{font-size:.88rem;font-weight:700;margin-bottom:.3rem}
+.chk-body{font-size:.78rem;font-weight:300;line-height:1.8;color:rgba(242,237,228,.65)}
+.chk-note{font-size:.7rem;margin-top:.5rem;font-weight:400;padding:.2rem .6rem;border-radius:.3rem;display:inline-block}
+.chk-item.pass .chk-note{background:rgba(40,140,80,.15);color:#6dba8a}
+.chk-item.fail .chk-note{background:rgba(184,50,40,.12);color:#e08070}
+.chk-item.neutral .chk-note{background:rgba(196,154,56,.1);color:var(--gold)}
+
+/* ─── MANUSCRIPT HORIZONTAL SCROLL ─── */
+.ms-scroll-wrap{position:relative;margin:2.2rem -1.5rem}
+.ms-scroll{display:flex;gap:1rem;overflow-x:auto;padding:1rem 1.5rem 1.5rem;scrollbar-width:thin;scrollbar-color:rgba(196,154,56,.3) transparent;scroll-snap-type:x mandatory}
+.ms-scroll::-webkit-scrollbar{height:4px}
+.ms-scroll::-webkit-scrollbar-track{background:transparent}
+.ms-scroll::-webkit-scrollbar-thumb{background:rgba(196,154,56,.3);border-radius:2px}
+.ms-card{min-width:200px;border-radius:12px;padding:1.4rem;border:1px solid;flex-shrink:0;scroll-snap-align:start;transition:transform .25s}
+.ms-card:hover{transform:translateY(-3px)}
+.ms-absent{background:rgba(184,50,40,.1);border-color:rgba(184,50,40,.25)}
+.ms-warn{background:rgba(196,154,56,.08);border-color:rgba(196,154,56,.25)}
+.ms-present{background:rgba(40,140,80,.08);border-color:rgba(40,140,80,.25)}
+.ms-status{font-size:1.3rem;margin-bottom:.5rem}
+.ms-era{font-size:.58rem;font-weight:700;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;margin-bottom:.3rem}
+.ms-name{font-size:.85rem;font-weight:700;margin-bottom:.4rem}
+.ms-note{font-size:.72rem;font-weight:300;color:rgba(242,237,228,.6);line-height:1.65}
+.ms-hint{font-size:.65rem;color:var(--muted);text-align:center;margin-top:.5rem;letter-spacing:.1em}
+
+/* ─── VERDICT ─── */
+.verdict{background:linear-gradient(135deg,rgba(184,50,40,.14),rgba(184,50,40,.04));border:1px solid rgba(184,50,40,.3);border-radius:16px;padding:2.5rem;margin:2.5rem 0;text-align:center}
+.verdict-icon{font-size:1.8rem;margin-bottom:1rem}
+.verdict-title{font-size:1.2rem;font-weight:900;color:#e08070;margin-bottom:1rem}
+.verdict-text{font-size:.9rem;font-weight:300;line-height:1.95;color:rgba(242,237,228,.82);max-width:540px;margin:0 auto}
+
+/* ─── THREE HEMISTICS ─── */
+.hemistic-cards{display:flex;flex-direction:column;gap:1rem;margin:2rem 0}
+.hm{border-radius:12px;padding:1.4rem 1.6rem;border-right:3px solid;display:grid;grid-template-columns:auto 1fr;gap:1.2rem;align-items:start}
+.hm.h1{background:rgba(184,50,40,.08);border-color:#e08070}
+.hm.h2{background:rgba(196,154,56,.08);border-color:var(--gold)}
+.hm.h3{background:rgba(40,100,160,.1);border-color:#7ab8d4}
+.hm-num{font-size:1.4rem;font-weight:900;opacity:.4;line-height:1}
+.hm-verse{font-size:.92rem;font-weight:700;margin-bottom:.4rem}
+.hm-meaning{font-size:.78rem;font-weight:300;color:rgba(242,237,228,.65);line-height:1.75}
+
+/* ─── ANALYSIS CARDS ─── */
+.ac-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin:2.5rem 0}
+.ac{border-radius:12px;padding:1.5rem;border:1px solid rgba(242,237,228,.06);transition:transform .3s}
+.ac:hover{transform:translateY(-3px)}
+.ac.g{background:rgba(28,58,36,.3)}
+.ac.r{background:rgba(58,22,22,.3)}
+.ac.b{background:rgba(22,40,60,.32)}
+.ac-icon{font-size:1.4rem;margin-bottom:.7rem}
+.ac-title{font-size:.83rem;font-weight:700;margin-bottom:.5rem}
+.ac-body{font-size:.78rem;font-weight:300;line-height:1.85;color:rgba(242,237,228,.64)}
+
+/* ─── REVEAL ─── */
+.r{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.r.on{opacity:1;transform:translateY(0)}
+.r.delay1{transition-delay:.1s}
+.r.delay2{transition-delay:.2s}
+.r.delay3{transition-delay:.3s}
+
+/* ─── SCRAMBLE UNDERLINE ─── */
+.scramble{display:inline}
+.key-word{position:relative;display:inline-block}
+.key-word::after{content:'';position:absolute;bottom:-2px;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:right;transition:transform .4s ease}
+.key-word:hover::after{transform:scaleX(1);transform-origin:left}
+
+footer{border-top:1px solid rgba(242,237,228,.06);text-align:center;padding:3rem 2rem;font-size:.72rem;color:var(--muted);line-height:2}
+
+@keyframes up{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pulse{0%,100%{opacity:.35}50%{opacity:1}}
+@keyframes shimmer{0%{background-position:200% center}100%{background-position:-200% center}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+
+<nav class="nav" id="navEl">
+  <div class="dot active" data-s="s0"><span class="dot-tip">آغاز</span></div>
+  <div class="dot" data-s="s1"><span class="dot-tip">مقدمه</span></div>
+  <div class="dot" data-s="s2"><span class="dot-tip">اصالت</span></div>
+  <div class="dot" data-s="fb1"><span class="dot-tip">—</span></div>
+  <div class="dot" data-s="s3"><span class="dot-tip">منشأ</span></div>
+  <div class="dot" data-s="s4"><span class="dot-tip">نوبخت</span></div>
+  <div class="dot" data-s="fb2"><span class="dot-tip">—</span></div>
+  <div class="dot" data-s="s5"><span class="dot-tip">جهان‌بینی</span></div>
+  <div class="dot" data-s="s6"><span class="dot-tip">سبک</span></div>
+  <div class="dot" data-s="s7"><span class="dot-tip">نسخه‌ها</span></div>
+  <div class="dot" data-s="s8"><span class="dot-tip">نتیجه</span></div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section id="s0">
+<div class="hero">
+  <div class="hero-bg"></div><div class="grain"></div>
+  <span class="badge">تحلیل نقادانه ادبی · شاهنامه‌پژوهی</span>
+  <div class="hero-verse">
+    <span class="vline">چو ایران نباشد تن من مباد</span>
+    <span class="vline">بدین بوم و بر زنده یک تن مباد</span>
+    <span class="vline">منسوب به فردوسی — اما آیا واقعاً از اوست؟</span>
+  </div>
+  <div class="hero-hr"></div>
+  <p class="hero-sub">یکی از مشهورترین ابیات ادبیات فارسی معاصر زیر ذره‌بین نسخه‌شناسی و سبک‌شناسی</p>
+  <div class="scroll-cue" onclick="document.getElementById('s1').scrollIntoView({behavior:'smooth'})">
+    <span>بیشتر بخوانید</span><div class="scroll-ln"></div>
+  </div>
+</div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ S1: مقدمه ═══ -->
+<section id="s1">
+<div class="wrap">
+  <p class="sec-label r">۰۱ — مقدمه</p>
+  <h2 class="sec-title r">یک بیت، یک سوال بزرگ</h2>
+  <div class="body r">
+    <p>بیت «چو ایران نباشد تن من مباد / بدین بوم و بر زنده یک تن مباد» یکی از مشهورترین و پرکاربردترین ابیات در ادبیات فارسی معاصر است که به طور گسترده به فردوسی و شاهنامه او نسبت داده می‌شود. این بیت، نمادی از میهن‌پرستی و فداکاری تلقی می‌گردد و در متون، سخنرانی‌ها و حتی کتاب‌های درسی به عنوان شاهد ایران‌دوستی فردوسی مورد استناد قرار می‌گیرد.</p>
+    <p>با این حال، پژوهش‌های اخیر شاهنامه‌پژوهان برجسته، تردیدهای جدی درباره اصالت این بیت مطرح کرده‌اند. این تحلیل، بیت را از چهار زاویه بررسی می‌کند: <strong>اصالت نسخه‌شناختی</strong>، <strong>منشأ احتمالی</strong>، <strong>تحلیل محتوایی و جهان‌بینی</strong>، و <strong>سبک‌شناسی زبانی</strong>.</p>
+  </div>
+</div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ S2: اصالت ═══ -->
+<section id="s2">
+<div class="wrap">
+  <p class="sec-label r">۰۲ — اصالت و انتساب</p>
+  <h2 class="sec-title r">شاهنامه‌پژوهان چه می‌گویند؟</h2>
+  <div class="body r">
+    <p>بسیاری از شاهنامه‌پژوهان معاصر، انتساب این بیت به فردوسی را رد می‌کنند. این رد بر اساس شواهد نسخه‌شناسی و سبک‌شناسی استوار است. مهم‌ترین دلیل، غیبت این بیت در نسخه‌های کهن و معتبر شاهنامه — از جمله نسخه فلورانس و <strong>نسخه لندن مورخ ۶۷۵ قمری</strong> — است.</p>
+    <p>ابوالفضل خطیبی تصریح می‌کند که این بیت در صد سال اخیر بر سر زبان‌ها افتاده و در <strong>هیچ‌کدام از نسخه‌ها و چاپ‌های شاهنامه، متقدم یا متأخر، به این شکل وجود ندارد.</strong></p>
+  </div>
+
+  <div class="scard-grid r">
+    <div class="scard">
+      <span class="verdict-badge vb-red">رد اصالت</span>
+      <div class="scard-name">جلال خالقی مطلق</div>
+      <div class="scard-role">برجسته‌ترین مصحح شاهنامه</div>
+      <div class="scard-body">در تصحیح انتقادی خود — که مبتنی بر بررسی ۱۵ نسخه از معتبرترین نسخه‌هاست — این بیت را در شمار ابیات اصیل فردوسی نیاورده است.</div>
+    </div>
+    <div class="scard">
+      <span class="verdict-badge vb-red">رد اصالت</span>
+      <div class="scard-name">مجتبی مینوی</div>
+      <div class="scard-role">شاهنامه‌پژوه</div>
+      <div class="scard-body">محمدجعفر یاحقی، استاد دانشگاه، نقل می‌کند که مینوی با «خشم مقدس» این بیت را <strong>«ابیات حرامزاده»</strong> خواند و خواستار حذف آن از شاهنامه‌ها شد.</div>
+    </div>
+    <div class="scard">
+      <span class="verdict-badge vb-red">رد اصالت</span>
+      <div class="scard-name">ابوالفضل خطیبی</div>
+      <div class="scard-role">شاهنامه‌پژوه</div>
+      <div class="scard-body">در هیچ نسخه یا چاپی از شاهنامه — متقدم یا متأخر، معتبر یا نامعتبر — به این شکل وجود ندارد.</div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ═══ FACT BOMB 1 ═══ -->
+<section id="fb1" class="factbomb">
+  <div class="fb-bg-text">۱۵</div>
+  <div class="factbomb-inner r">
+    <span class="fb-tag">شواهد نسخه‌شناختی</span>
+    <p class="fb-text">خالقی مطلق <span class="accent">۱۵ نسخه</span> از معتبرترین شاهنامه‌ها را بررسی کرد — این بیت در <span class="red">هیچ‌کدام</span> نبود.</p>
+    <p class="fb-sub">نسخه فلورانس · نسخه لندن ۶۷۵ قمری · و ۱۳ نسخه دیگر</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ S3: منشأ ═══ -->
+<section id="s3">
+<div class="wrap">
+  <p class="sec-label r">۰۳ — منشأ احتمالی</p>
+  <h2 class="sec-title r">بیت اصیل در برابر بیت بازسازی‌شده</h2>
+  <div class="body r">
+    <p>اگر این بیت از فردوسی نیست، پس چه اتفاقی افتاده؟ ابوالفضل خطیبی توضیح می‌دهد که مصرع اول با کمی تغییر از شاهنامه گرفته شده. شکل اصلی — <strong>«نباشد به ایران تن من مباد»</strong> — در داستان رستم و سهراب آمده است. اما مصرع دوم در هیچ جای شاهنامه اصیل وجود ندارد.</p>
+  </div>
+
+  <div class="vc r">
+    <div class="vc-box vc-orig">
+      <span class="vc-tag">شاهنامه اصیل</span>
+      <div class="vc-verse">نباشد به ایران تن من مباد</div>
+      <div class="vc-note">داستان رستم و سهراب<br>این مصرع واقعاً در شاهنامه هست</div>
+    </div>
+    <div class="vc-box vc-alt">
+      <span class="vc-tag">نسخه مشهور · تغییریافته</span>
+      <div class="vc-verse">چو ایران نباشد تن من مباد<br>بدین بوم و بر زنده یک تن مباد</div>
+      <div class="vc-note">مصرع اول: کمی تغییریافته<br>مصرع دوم: ساختگی — در هیچ نسخه‌ای نیست</div>
+    </div>
+  </div>
+
+  <div class="body r">
+    <p>همچنین بیت دیگری که گاه در این مجموعه ذکر می‌شود — <strong>«همه سر به سر تن به کشتن دهیم / از آن به که کشور به دشمن دهیم»</strong> — اگرچه اصالتاً از شاهنامه است، اما نه از زبان ایرانیان. این بیت از زبان <strong>پهلوانان تورانی خطاب به افراسیاب</strong> است که می‌گویند بهتر است کشته شوند تا کشور را به دشمن — ایرانیان — بدهند. این تحریف و تغییر در متن اصلی، نشان‌دهنده چگونگی شکل‌گیری این ابیات مشهور است.</p>
+  </div>
+</div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ S4: نوبخت ═══ -->
+<section id="s4">
+<div class="wrap">
+  <p class="sec-label r">۰۴ — حبیب‌الله نوبخت شیرازی </p>
+  <h2 class="sec-title r">بزنگاه تاریخ</h2>
+  <div class="body r">
+    <p>ابوالفضل خطیبی احتمال می‌دهد که <strong> حبیب‌الله نوبخت شیرازی </strong>سیاستمدار، روزنامه نگار و نماینده مجلس شورای ملی
+ مسئول بازسازی و ترکیب این ابیات بوده است. نوبخت به دلیل مواضع
+خود، به ویژه ستیز با متفقین در زمان جنگ جهانی دوم، شهرت داشت.
+این مواضع منجر به زندانی شدن او توسط نیروهای انگلیسی و انتقالش به اسارتگاه های خارج از ایران شد.
+او همچنین نخستین نماینده در تاریخ مجالس قانونگذاری ایران بود که به دلیل سخنان و رفتارش از
+نشست مجلس اخراج شد. بررسی
+شخصیت و فعالیتهای نوبخت، به ویژه در بستر تاریخی جنگ جهانی دوم و اشغال ایران، میتواند
+انگیزه ها و رویکردهای او را در این بازسازی روشن سازد.
+</p>
+  </div>
+
+  <div class="person r">
+    <div class="person-name"> حبیب‌الله نوبخت شیرازی </div>
+    <div class="person-dates">۱۲۷۴ – ۱۳۵۲ خورشیدی</div>
+    <div class="tags">
+      <span class="tag">سیاستمدار</span>
+      <span class="tag">روزنامه‌نگار</span>
+      <span class="tag">نماینده مجلس</span>
+    </div>
+    <div class="body" style="font-size:.88rem">
+      <p>وجه نخست شخصیت نوبخت، مبارز سیاسی اوست که در برابر وابستگی و تحقیر کشور در دوران جنگ
+جهانی دوم به چشم آمد.
+دولت وقت، به ویژه دولت فروغی، به دلیل عدم توانایی در
+دفاع از کشور و پذیرش عهدنامه اتحادی با متفقین، مورد انتقاد شدید نوبخت قرار گرفت. نطق های او در
+مجلس شورای ملی، بازتاب دهنده روحیه مقاومت و عدم تسلیم در برابر اشغالگران بود.
+مواضع ضد متفقین نوبخت تا آنجا پیش رفت که بنا به ادعای مرکز مشترک اطلاعاتی متفقین، تلاش های
+او باعث شد آلمان نازی افراد خرابکار را به ایران بفرستد. او حتی عامل تشویق قبایل برای شورش علیه
+دولت و نیروهای انگلیسی معرفی شده است. نوبخت با همه دولتهای پس از شهریور ۱۳۲۰ مخالفت
+کرد و نطق تند او در اردیبهشت ۱۳۲۲ منجر به اخراجش از مجلس شد.</p>
+    </div>
+  </div>
+
+  <div class="tl r">
+    <div class="tl-item">
+      <div class="tl-date">شهریور ۱۳۲۰</div>
+      <div class="tl-head">اشغال ایران توسط متفقین</div>
+      <div class="tl-body">وجه نخست شخصیت نوبخت، مبارزه سیاسی اوست که در برابر وابستگی و تحقیر کشور در دوران جنگ
+جهانی دوم قد علم کرد. شوروی و بریتانیا ایران را اشغال می‌کنند. ضربه‌ای سخت به غرور ملی. دولت فروغی به دلیل پذیرش عهدنامه با متفقین، مورد انتقاد شدید نوبخت قرار می‌گیرد.
+</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">در جریان اشغال</div>
+      <div class="tl-head">نطق‌های آتشین در مجلس</div>
+      <div class="tl-body">بنا به ادعای مرکز مشترک اطلاعاتی متفقین، تلاش‌های نوبخت باعث شد آلمان نازی افراد خرابکار به ایران بفرستد. او حتی عامل تشویق قبایل برای شورش علیه نیروهای انگلیسی معرفی شده است.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">اردیبهشت ۱۳۲۲</div>
+      <div class="tl-head">اخراج — نخستین نماینده اخراجی ایران</div>
+      <div class="tl-body">نطق تند او علیه اشغالگران به اخراجش از مجلس منجر می‌شود. رکوردی که تا امروز منحصربه‌فرد است.</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-date">پس از اخراج</div>
+      <div class="tl-head">دستگیری و تبعید توسط انگلیسی‌ها</div>
+      <div class="tl-body">پس از انقضای مصونیت قضائی، انگلیسی‌ها او را دستگیر و به اسارتگاه خارج از کشور منتقل کردند.</div>
+    </div>
+    <div class="tl-item" style="padding-bottom:0">
+      <div class="tl-date">پس از جنگ جهانی دوم</div>
+      <div class="tl-head">آزادی و کناره‌گیری از سیاست</div>
+      <div class="tl-body">نوبخت پس از جنگ آزاد شد، اما از سیاست کناره گرفت.</div>
+    </div>
+  </div>
+
+  <div class="pq r">
+    «هنوز بی‌خونی و بی‌غیرتی آن دسته مردمی که تسلیم قشون چنگیز می‌شدند پیش ما ضرب‌المثل است. مردانی که جان خود را می‌دادند و ایران عزیز خود را نمی‌دادند، همین ایرانیان بودند... امروز روز مردانگی و فداکاری است...»
+    <cite>— نطق های او در مجلس شورای ملی، بازتاب دهنده روحیه مقاومت و عدم تسلیم در برابر اشغالگران بود. 
+این نطق، که در آن نوبخت به صراحت به مقاومت در برابر اشغالگران اشاره میکند و تسلیم را معادل
+بیغیرتی میداند، به وضوح مضمون »چو ایران نباشد تن من مباد« را تداعی میکند.</cite>
+  </div>
+
+  <div class="body r">
+    <p>این نطق، مضمون «چو ایران نباشد تن من مباد» را به وضوح تداعی می‌کند. این همسانی مضمونی نشان می‌دهد که بازسازی ابیات در همین فضای ضد اشغال و به عنوان فراخوانی برای مقاومت ملی صورت گرفته است.</p>
+    <p>انگیزه اصلی نوبخت از کنار هم گذاشتن این ابیات، نقد حکومت رضاخان و ارتش او بوده که نتوانست از ایران در برابر اشغال شهریور ۱۳۲۰ دفاع کند.</p>
+  </div>
+
+  <div class="hemistic-cards r">
+    <div class="hm h1">
+      <div class="hm-num">۱</div>
+      <div>
+        <div class="hm-verse">«چو ایران نباشد تن من مباد»</div>
+        <div class="hm-meaning">آمادگی برای مرگ به جای پذیرش اشغال — نماد فداکاری فردی در راه وطن</div>
+      </div>
+    </div>
+    <div class="hm h2">
+      <div class="hm-num">۲</div>
+      <div>
+        <div class="hm-verse">«بدین بوم و بر زنده یک تن مباد»</div>
+        <div class="hm-meaning">فراخوان مقاومت همگانی — هیچ‌کس نباید در سرزمین تحت اشغال به زندگی عادی ادامه دهد</div>
+      </div>
+    </div>
+    <div class="hm h3">
+      <div class="hm-num">۳</div>
+      <div>
+        <div class="hm-verse">«همه سر به سر تن به کشتن دهیم...»</div>
+        <div class="hm-meaning">ترجیح مرگ بر تسلیم — اما این بیت در شاهنامه از زبان تورانیان است، نه ایرانیان</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="body r">
+    <p>وجه دیگر شخصیت نوبخت، به چارچوب فکری و فرهنگی او بازمیگردد. نوبخت در بستر جریان فکری ای فعالیت میکرد
+که تاریخ ایران را عمدتا با دوران پیش از اسلام تعریف میکرد و بخش قابل توجهی از
+میراث فرهنگی و تمدنی قرون بعدی را در حاشیه قرار میداد. این رویکرد، که در دوران پهلوی بازتاب
+گستردهای یافت، طبیعتًا خوانش خاصی از متون کهن فارسی را نیز به همراه داشت. نگارش »پهلوی نامه« توسط نوبخت، نمونهای از همین رویکرد ناسیونالیستی سکولار
+است که در آن ادبیات و تاریخ در خدمت یک روایت مشخص قرار میگیرند.
+این چارچوب فکری، در مواجهه نوبخت با فردوسی و شاهنامه نیز بازتاب یافته است. شواهد نشان
+میدهد که او شاهنامه را از دریچه همین نگاه خوانده و ابیات را در راستای همین رویکرد بازسازی کرده
+است، نه لزومًا مطابق با روح و جهانبینی پیچیده ای که فردوسی در شاهنامه پیریزی کرده بود. همانطور
+که پیشتر ذکر شد، مصرع اول »چو ایران نباشد تن من مباد« با کمی تغییر از فردوسی است، اما مصرع
+دوم »بدین بوم و بر زنده یک تن مباد« در هیچ جای شاهنامه اصیل وجود ندارد. این بازسازی،
+نشان دهنده تمایل نوبخت به خلق شعار هایی بود که با روحیه ناسیونالیستی و ضد اشغال او همخوانی
+داشته باشد، حتی اگر به قیمت تحریف یا بازتفسیر شاهنامه تمام شود.
+از طرف دیگر، باید به جنبه های پروپاگاندایی شخصیت نوبخت نیز اشاره کرد. نوبخت نویسنده
+»پهلوی نامه« بود که خود نشاندهنده گرایشهای تبلیغاتی و ایدئولوژیک اوست. این امر بیانگر شخصیتی
+چندوجهی در نوبخت است: از یک سو، او شخصیت ضد استعماری داشت که در ستیزش با
+متفقین نمود پیدا کرد؛ از سوی دیگر، او اهل پروپاگاندا بود و از ابزارهای ادبی و تاریخی
+برای پیشبرد اهداف ناسیونالیستی سکولار خود بهره میبرد. این ترکیب از باورمندی صادقانه و مهارت
+تبلیغاتی، باعث شد که بازسازی این ابیات بسیار موفقیت آمیز باشد و پس از دهه ها، هنوز هم بسیاری از
+مردم گمان کنند که این ابیات سروده فردوسی هستند.
+</p>
+  </div>
+</div>
+</section>
+
+<!-- ═══ FACT BOMB 2 ═══ -->
+<section id="fb2" class="factbomb" style="background:rgba(42,80,104,.08)">
+  <div class="fb-bg-text">جعل؟</div>
+  <div class="factbomb-inner r">
+    <span class="fb-tag">نکته کلیدی</span>
+    <p class="fb-text">بیت «همه سر به سر تن به کشتن دهیم» <span class="accent">در شاهنامه هست</span> — اما از زبان <span class="red">تورانیان</span> است.</p>
+    <p class="fb-sub">یعنی بیتی که نماد جنگیدن برای ایران شده، اصلاً درباره ایران نیست</p>
+  </div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ S5: جهان‌بینی ═══ -->
+<section id="s5">
+<div class="wrap">
+  <p class="sec-label r">۰۵ — تحلیل محتوایی و جهان‌بینی</p>
+  <h2 class="sec-title r">مفهوم «ایران» در شاهنامه در برابر این بیت</h2>
+  <div class="body r">
+    <p>مفهوم «ایران» در بیت مورد بحث با مفهوم «ایران» در شاهنامه فردوسی تفاوت‌های بنیادین دارد.</p>
+  </div>
+
+  <div class="ac-grid r">
+    <div class="ac b">
+      <div class="ac-icon">🏛️</div>
+      <div class="ac-title">ایران در شاهنامه</div>
+      <div class="ac-body">مفهومی جغرافیایی، فرهنگی و اسطوره‌ای. وطن‌دوستی در قالب دفاع از کیان، حفظ آیین، و پاسداری از پادشاهی عادلانه تجلی می‌یابد. عمیق و پرشور، اما معمولاً بدون افراطگرایی و نفی مطلق دیگران.</div>
+    </div>
+    <div class="ac r">
+      <div class="ac-icon">⚔️</div>
+      <div class="ac-title">افراطگرایی در این بیت</div>
+      <div class="ac-body">سعید حمیدیان مصرع دوم را «افراطی و غیرمنطقی» و «شوونیستی» می‌خواند — به معنای نیابت از همه ساکنان کره زمین برای عدم وجودشان در صورت نبود ایران. این با روح شاهنامه ناسازگار است.</div>
+    </div>
+    <div class="ac g">
+      <div class="ac-icon">🌍</div>
+      <div class="ac-title">ناسیونالیسم مدرن</div>
+      <div class="ac-body">این بیت بیشتر به شعارهای ناسیونالیستی قرون اخیر شباهت دارد. فردوسی در قرن چهارم-پنجم هجری با جهان‌بینی حماسی-اسطوره‌ای می‌نوشت، نه با ادبیات ناسیونالیسم به معنای مدرن.</div>
+    </div>
+  </div>
+
+  <div class="body r">
+    <p>در شاهنامه، حتی در اوج نبردها، اصول اخلاقی و انسانی رعایت می‌شود و نابودی مطلق همگانی به عنوان یک آرزو مطرح نمی‌گردد. بازسازی ابیات در قالب شعارهای سیاسی، هرچند در زمان خود احساسات ملی‌گرایانه را برانگیخت، فاصله قابل توجهی با جهان‌بینی چندلایه فردوسی دارد.</p>
+  </div>
+</div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ S6: سبک‌شناسی ═══ -->
+<section id="s6">
+<div class="wrap">
+  <p class="sec-label r">۰۶ — تحلیل زبانی و سبک‌شناسی</p>
+  <h2 class="sec-title r">بیت را به آزمون بگذاریم</h2>
+  <div class="body r"><p>روی هر مورد کلیک کنید تا جزئیات را ببینید:</p></div>
+
+  <div class="checklist r" id="chklist">
+    <div class="chk-item pass" onclick="this.classList.toggle('open')">
+      <div class="chk-icon">✓</div>
+      <div>
+        <div class="chk-title">وزن عروضی</div>
+        <div class="chk-body">متقارب مثمن محذوف (فعولن فعولن فعولن فعل) — همان وزن اصلی شاهنامه. از این نظر مشکلی نیست.</div>
+        <span class="chk-note">✓ قابل انتساب به فردوسی</span>
+      </div>
+    </div>
+    <div class="chk-item neutral" onclick="this.classList.toggle('open')">
+      <div class="chk-icon">≈</div>
+      <div>
+        <div class="chk-title">قافیه</div>
+        <div class="chk-body">در شاهنامه (مثنوی) قافیه همیشه بین دو مصراع هر بیت است (الف‌الف، ب‌ب، ج‌ج...) و معمولاً غنی، با ایهام یا جناس ملایم. اینجا قافیهٔ «مباد / مباد» ساده و تکراری است — کاملاً درست و خوش‌آهنگ، اما فاقد عمق فردوسی.
+فردوسی در قافیه اغلب کلمات را در زنجیرهٔ روایی به کار می‌برد (مثلاً در توصیف جنگ یا گفت‌وگوهای پهلوانی) و تکرار دقیق یک کلمه مثل «مباد» در دو مصراع نادر است مگر برای تأکید خاص در بافت داستان.
+این قافیه بیشتر شبیه شعارهای سیاسی معاصر (دههٔ ۲۰ شمسی) است تا حماسهٔ فردوسی که قافیه‌اش بخشی از جریان طبیعی روایت است.</div>
+        <span class="chk-note">≈ نه موید، نه ناقض</span>
+      </div>
+    </div>
+    <div class="chk-item neutral" onclick="this.classList.toggle('open')">
+      <div class="chk-icon">≈</div>
+      <div>
+        <div class="chk-title">انتخاب واژگان</div>
+        <div class="chk-body">اینجا تفاوت اصلی و قاطع ظاهر می‌شود:
+واژگان ظاهراً فردوسی‌وار: «چو» (بسیار پرتکرار در شاهنامه به معنی «اگر/چون»)، «ایران»، «تن من مباد»، «بوم و بر» (کلمات کهن فارسی برای سرزمین). اما:
+«بدین بوم و بر» و مخصوصاً «زنده یک تن مباد» در هیچ جای شاهنامه نیامده. بهار صراحتاً می‌پرسد: «راستی مصراع بدین بوم و بر زنده یک تن مباد از کجا پیدا شده؟»</div>
+        <span class="chk-note">≈ نه موید، نه ناقض</span>
+      </div>
+    </div>
+    <div class="chk-item neutral" onclick="this.classList.toggle('open')">
+      <div class="chk-icon">≈</div>
+      <div>
+        <div class="chk-title">آرایه‌های ادبی</div>
+        <div class="chk-body">آرایه سجع به معنای دقیق کلمه وجود ندارد. فردوسی از آرایه‌های ادبی به شکلی طبیعی و نه تصنعی استفاده می‌کند. این بیت از نظر آرایه‌ها برجستگی خاصی ندارد که متمایزش کند.</div>
+        <span class="chk-note">≈ نه موید، نه ناقض</span>
+      </div>
+    </div>
+    <div class="chk-item fail" onclick="this.classList.toggle('open')">
+      <div class="chk-icon">✗</div>
+      <div>
+        <div class="chk-title">لحن و جهان‌بینی</div>
+        <div class="chk-body">لحن افراطی و مطلق‌گرایانه مصرع دوم با روح کلی شاهنامه سازگار نیست. شعر فردوسی، حتی در اوج حماسه، دارای نوعی وقار و متانت است که در این بیت — به ویژه مصرع دوم — کمتر دیده می‌شود.</div>
+        <span class="chk-note">✗ ناسازگار با سبک فردوسی</span>
+      </div>
+    </div>
+    <div class="chk-item fail" onclick="this.classList.toggle('open')">
+      <div class="chk-icon">✗</div>
+      <div>
+        <div class="chk-title">حضور در نسخه‌های کهن</div>
+        <div class="chk-body">غایب از همه نسخه‌های معتبر و کهن. این مهم‌ترین دلیل نسخه‌شناختی علیه اصالت بیت است.</div>
+        <span class="chk-note">✗ قطعی‌ترین دلیل رد اصالت</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pq r">
+    خلاصه: وزن، قافیه و واژگان — شبیه فردوسی. اما <strong>لحن، جهان‌بینی و غیبت در نسخه‌ها</strong> — ناسازگار.
+  </div>
+</div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ S7: نسخه‌ها ═══ -->
+<section id="s7">
+<div class="wrap">
+  <p class="sec-label r">۰۷ — بررسی نسخه‌های شاهنامه</p>
+  <h2 class="sec-title r">ردپای تاریخی بیت</h2>
+  <div class="body r"><p>بیت در نسخه‌های معتبر و کهن غایب است. این بیت به تدریج و در طول زمان به شاهنامه افزوده شد:</p></div>
+</div>
+
+<div class="ms-scroll-wrap r">
+  <div class="ms-scroll">
+    <div class="ms-card ms-absent">
+      <div class="ms-status">❌</div>
+      <div class="ms-era">قدیمی‌ترین نسخه‌ها</div>
+      <div class="ms-name">نسخه فلورانس</div>
+      <div class="ms-note">یکی از معتبرترین و کهن‌ترین نسخه‌ها — مبنای تصحیح خالقی مطلق — فاقد این بیت است.</div>
+    </div>
+    <div class="ms-card ms-absent">
+      <div class="ms-status">❌</div>
+      <div class="ms-era">۶۷۵ قمری</div>
+      <div class="ms-name">نسخه لندن</div>
+      <div class="ms-note">یکی از قدیمی‌ترین نسخه‌های موجود شاهنامه این بیت را ندارد.</div>
+    </div>
+    <div class="ms-card ms-absent">
+      <div class="ms-status">❌</div>
+      <div class="ms-era">تصحیح انتقادی</div>
+      <div class="ms-name">تصحیح خالقی مطلق</div>
+      <div class="ms-note">مبتنی بر ۱۵ نسخه معتبر — این بیت در هیچ‌کدام نبود و در تصحیح نیامده.</div>
+    </div>
+    <div class="ms-card ms-warn">
+      <div class="ms-status">⚠️</div>
+      <div class="ms-era">حدودا در یک سده اخیر</div>
+      <div class="ms-name">اولین ظهور</div>
+      <div class="ms-note">متعاقبا در زبان خاص و عام افتاده است</div>
+    </div>
+  </div>
+  <div class="ms-hint r">← برای دیدن همه نسخه‌ها اسکرول کنید →</div>
+</div>
+
+<div class="wrap" style="padding-top:2rem">
+  <div class="body r">
+    <p>این روند نشان می‌دهد که بیت به تدریج و در طول زمان به شاهنامه افزوده شده — نه اینکه از ابتدا بخشی از آن بوده باشد.</p>
+  </div>
+</div>
+</section>
+
+<div class="sep"></div>
+
+<!-- ═══ S8: نتیجه ═══ -->
+<section id="s8">
+<div class="wrap">
+  <p class="sec-label r">۰۸ — نتیجه‌گیری</p>
+  <h2 class="sec-title r">حکم نهایی پژوهش</h2>
+
+  <div class="verdict r">
+    <div class="verdict-icon">⚖️</div>
+    <div class="verdict-title">این بیت سروده فردوسی نیست</div>
+    <div class="verdict-text">با توجه به شواهد نسخه‌شناختی و دیدگاه‌های شاهنامه‌پژوهان برجسته، بیت «چو ایران نباشد تن من مباد / بدین بوم و بر زنده یک تن مباد» سروده فردوسی نیست و در نسخه‌های کهن و معتبر شاهنامه وجود ندارد.</div>
+  </div>
+
+  <div class="body r">
+    <p>این بیت، محصول دستکاری و تغییر در یکی از ابیات اصیل شاهنامه («نباشد به ایران تن من مباد») و افزودن مصرع دوم توسط افراد ملی‌گرا در قرون متأخر است — احتمالاً <strong>حبیب‌الله نوبخت شیرازی.</strong></p>
+    <p>تحلیل محتوایی نشان می‌دهد که لحن افراطی و مطلق‌گرایانه مصرع دوم با جهان‌بینی حماسی-اسطوره‌ای و خردورزانه فردوسی سازگار نیست و بیشتر به ناسیونالیسم مدرن شباهت دارد. از نظر زبانی و وزن عروضی، بیت مشکلی ندارد، اما تفاوت در لحن و جهان‌بینی — و مهم‌تر از همه، غیبت در نسخه‌های کهن — آن را از اصالت می‌اندازد.</p>
+    <p>این بررسی نشان می‌دهد که هرچند این بیت نمادی از میهن‌پرستی در اذهان عمومی است، انتساب آن به فردوسی از نظر علمی و پژوهشی صحیح نیست.</p>
+  </div>
+</div>
+</section>
+
+<div class="sep"></div>
+
+<footer>
+  <div style="margin-bottom:.6rem;font-size:.78rem;opacity:.4">منابع</div>
+  <div> &nbsp;·&nbsp; مرکز پژوهش‌های ایرانی (cgie.org.ir) &nbsp;·&nbsp; کتابخانه ایران (ical.ir) &nbsp;·&nbsp; ویکی‌پدیا فارسی &nbsp;·&nbsp; تاریخ ایرانی (tarikhirani.ir) &nbsp;·&nbsp; پیشخوان (pishkhan.com)</div>
+  <div style="margin-top:.9rem;opacity:.25">بر اساس پژوهش‌های خالقی مطلق · مینوی · خطیبی · حمیدیان · یاحقی · سرامی</div>
+</footer>
+
+<script>
+// Progress
+const prog = document.getElementById('prog');
+window.addEventListener('scroll', () => {
+  prog.style.width = (scrollY / (document.body.scrollHeight - innerHeight) * 100) + '%';
+});
+
+// Nav dots
+const allSecs = ['s0','s1','s2','fb1','s3','s4','fb2','s5','s6','s7','s8'];
+const dots = document.querySelectorAll('.dot');
+dots.forEach((d, i) => {
+  d.addEventListener('click', () => {
+    const id = d.dataset.s;
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+const secObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const idx = allSecs.indexOf(e.target.id);
+      if (idx >= 0) {
+        dots.forEach(d => d.classList.remove('active'));
+        dots[Math.min(idx, dots.length-1)]?.classList.add('active');
+      }
+    }
+  });
+}, { threshold: 0.4 });
+allSecs.forEach(id => { const el = document.getElementById(id); if(el) secObs.observe(el); });
+
+// Reveal
+const revObs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('on'); revObs.unobserve(e.target); }});
+}, { threshold: 0.1, rootMargin: '0px 0px -30px 0px' });
+document.querySelectorAll('.r').forEach(el => revObs.observe(el));
+
+// Checklist items — expand/collapse
+document.querySelectorAll('.chk-item').forEach(item => {
+  const body = item.querySelector('.chk-body');
+  const note = item.querySelector('.chk-note');
+  // Initially collapse bodies in tall items for "click to reveal" feel
+  // Actually keep open — the click handler already toggles class
+});
+
+// Scramble effect on fact-bomb text
+function scramble(el, finalText, duration = 800) {
+  const chars = 'ابپتثجچحخدذرزژسشصضطظعغفقکگلمنوهی';
+  let start = null;
+  const letters = finalText.split('');
+  const step = ts => {
+    if (!start) start = ts;
+    const progress = Math.min((ts - start) / duration, 1);
+    el.textContent = letters.map((ch, i) => {
+      if (i / letters.length < progress) return ch;
+      return ch === ' ' ? ' ' : chars[Math.floor(Math.random() * chars.length)];
+    }).join('');
+    if (progress < 1) requestAnimationFrame(step);
+    else el.textContent = finalText;
+  };
+  requestAnimationFrame(step);
+}
+
+// Trigger scramble for fact-bomb text when visible
+const fbObs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target.querySelector('.fb-text');
+      if (el && !e.target.dataset.played) {
+        e.target.dataset.played = 1;
+        // gentle delay for drama
+        setTimeout(() => scramble(el, el.textContent, 900), 200);
+      }
+    }
+  });
+}, { threshold: 0.5 });
+document.querySelectorAll('.factbomb').forEach(fb => fbObs.observe(fb));
+</script>
+</body>
+</html>
